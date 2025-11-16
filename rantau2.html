@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rantau - Teman Sesama Perantau</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Reset dan Base Styles */
+        :root {
+            --primary-blue: #4A90E2;
+            --light-blue: #E8F2FC;
+            --white: #FFFFFF;
+            --orange: #FF7B42;
+            --light-orange: #FFE8DD;
+            --dark-gray: #333333;
+            --medium-gray: #666666;
+            --light-gray: #F5F5F5;
+            --border-gray: #E0E0E0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            color: var(--dark-gray);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-orange {
+            background-color: var(--orange);
+            color: var(--white);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--light-blue), #F0F7FF);
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-text h1 {
+            font-size: 46px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: var(--medium-gray);
+            margin-bottom: 25px;
+        }
+
+        .hero-illustration {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .feature-card i {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        /* Search Section */
+        .search-section {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+
+        .search-container {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .search-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .filter-group select {
+            padding: 12px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-gray);
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            padding: 15px;
+        }
+
+        .interest-tag {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* Community */
+        .community {
+            padding: 80px 0;
+        }
+
+        .post-form textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-gray);
+        }
+
+        .post-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Counseling */
+        .counseling {
+            background-color: var(--light-gray);
+            padding: 80px 0;
+        }
+
+        .session-type {
+            padding: 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: white;
+            padding: 60px 0 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a class="logo">Rantau<span>.</span></a>
+
+                <ul class="nav-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#cari-teman">Cari Teman</a></li>
+                    <li><a href="#komunitas">Komunitas</a></li>
+                    <li><a href="#konseling">Konseling</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="btn btn-secondary">Masuk</button>
+                    <button class="btn btn-primary">Daftar</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Temukan Teman Sesama Perantau, Berbagi Cerita, dan Dapatkan Dukungan.</h1>
+                    <p>Rantau adalah platform yang menghubungkan mahasiswa perantau berdasarkan minat, lokasi, dan asal daerah.</p>
+                    <button class="btn btn-primary">Mulai Sekarang</button>
+                    <button class="btn btn-secondary">Gabung Komunitas</button>
+                </div>
+
+                <img 
+                    src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80" 
+                    class="hero-illustration"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Fitur Utama Rantau</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-search"></i>
+                    <h3>Cari Teman Berdasarkan Minat</h3>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Temukan Sesama Perantau</h3>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>Sharing Pengalaman</h3>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Konseling Online</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEARCH FRIENDS -->
+    <section class="search-section" id="cari-teman">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cari Teman Sesama Perantau</h2>
+            </div>
+
+            <div class="search-container">
+
+                <div class="search-filters">
+                    <div class="filter-group">
+                        <label>Minat</label>
+                        <select>
+                            <option>Pilih Minat</option>
+                            <option>Musik</option>
+                            <option>Olahraga</option>
+                            <option>Hobi</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Kota</label>
+                        <select>
+                            <option>Pilih Kota</option>
+                            <option>Jakarta</option>
+                            <option>Bandung</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Asal</label>
+                        <select>
+                            <option>Pilih Asal</option>
+                            <option>Jawa Barat</option>
+                            <option>Sumatera</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary" style="height: 46px;">Cari</button>
+                </div>
+
+                <div class="search-results" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 18px;">
+
+                    <div class="profile-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" class="profile-img">
+                        <div class="profile-info">
+                            <h3>Andi Pratama</h3>
+                            <p>Jakarta • Asal: Jawa Barat</p>
+                            <span class="interest-tag">Musik</span>
+                            <span class="interest-tag">Olahraga</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-card">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?auto=format&fit=crop&w=500&q=80" class="profile-img">
+                        <div class="profile-info">
+                            <h3>Sari Dewi</h3>
+                            <p>Bandung • Asal: Jawa Tengah</p>
+                            <span class="interest-tag">Akademik</span>
+                            <span class="interest-tag">Hobi</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="community" id="komunitas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sharing & Komunitas</h2>
+            </div>
+
+            <div class="post-form">
+                <textarea placeholder="Bagikan pengalaman Anda..."></textarea>
+                <button class="btn btn-primary" style="margin-top: 10px;">Posting</button>
+            </div>
+
+            <div class="posts-container" style="display:flex; flex-direction:column; gap:20px;">
+
+                <div class="post-card">
+                    <h3>Budi Santoso</h3>
+                    <p>Hari pertama kuliah di kota baru memang menantang...</p>
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80" 
+                         class="post-image" style="margin-top:10px; border-radius:8px;">
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- COUNSELING -->
+    <section class="counseling" id="konseling">
+        <div class="container">
+            <div class="section-title"><h2>Konseling Online</h2></div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px;">
+
+                <div>
+                    <h2 style="margin-bottom:15px;">Dapatkan Dukungan dari Mentor & Kakak Tingkat</h2>
+                    <p style="margin-bottom:20px;">Kami menyediakan konseling privat dan grup.</p>
+
+                    <div class="session-type">
+                        <h3>Sesi Privat</h3>
+                        <p>Konseling 1-on-1 dengan mentor.</p>
+                    </div>
+
+                    <br>
+
+                    <div class="session-type">
+                        <h3>Sesi Grup</h3>
+                        <p>Diskusi bersama mahasiswa perantau lainnya.</p>
+                    </div>
+
+                    <br>
+                    <button class="btn btn-orange">Booking Jadwal</button>
+                </div>
+
+                <img 
+                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=80" 
+                    style="width:100%; border-radius:10px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p style="text-align:center;">© 2025 Rantau • Mahasiswa Perantau Indonesia</p>
+        </div>
+    </footer>
+
+</body>
+</html>
